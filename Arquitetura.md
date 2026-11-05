@@ -4,42 +4,11 @@ Os diagramas seguem o modelo C4: do sistema visto de fora (nível 1) até as par
 
 ## Nível 1: contexto
 
-```mermaid
-flowchart TB
-  cliente["Cliente da estética<br/>no celular"]
-  dono["Dono da estética<br/>Admin"]
-  astro["Astro<br/>agendamento online multi-estética"]
-  resend["Resend<br/>envio de e-mail"]
-  telegram["Telegram Bot API<br/>bot useastro_bot"]
-  github["GitHub Actions<br/>CI/CD e lembretes"]
-  cliente -- "agenda, paga e cancela" --> astro
-  dono -- "agenda, catálogo e financeiro" --> astro
-  astro -- "confirmações, lembretes e links" --> resend
-  astro -- "confirmações e lembretes" --> telegram
-  telegram -- "webhook do start" --> astro
-  github -- "deploy e chamada dos lembretes a cada 15 min" --> astro
-```
+![C4 nível 1: contexto do Astro](imagens/c4-nivel-1.png)
 
 ## Nível 2: containers
 
-```mermaid
-flowchart TB
-  navegador["Navegador<br/>React, telas do cliente e do Admin"]
-  subgraph azure["Azure, Chile Central"]
-    app["App Service useastro<br/>Next.js 16 App Router, Node 24<br/>páginas no servidor e rotas da API"]
-    db["PostgreSQL Flexible useastro-db<br/>PostgreSQL 18, RLS forçado"]
-  end
-  resend["Resend"]
-  telegram["Telegram Bot API"]
-  gha["GitHub Actions"]
-  navegador -- "HTTPS useastro.app.br" --> app
-  app -- "Prisma 7, role astro sem BYPASSRLS" --> db
-  app --> resend
-  app --> telegram
-  telegram -- "webhook com secret_token" --> app
-  gha -- "deploy por OIDC e migrations" --> app
-  gha -- "lembretes a cada 15 min" --> app
-```
+![C4 nível 2: containers do Astro](imagens/c4-nivel-2.png)
 
 ## Nível 3: componentes da aplicação
 
@@ -52,17 +21,7 @@ O código fica separado em três partes, e a regra de dependência é: o `front`
 | `src/back` | O que só roda no servidor (todo arquivo começa com `import "server-only"`): autenticação, banco, notificações, horários livres, coringa, links por e-mail |
 | `src/compartilhado` | Regras puras, usadas pelos dois lados: preço, fuso horário, financeiro, validações (Zod), domínio |
 
-```mermaid
-flowchart LR
-  paginas["app/slug<br/>páginas"] --> front["front<br/>componentes"]
-  paginas --> back
-  rotas["app/api<br/>rotas"] --> back["back<br/>servidor"]
-  rotas --> comp["compartilhado<br/>regras puras"]
-  front --> comp
-  back --> comp
-  back --> tdb["tenant-db.ts<br/>withTenant"]
-  tdb --> prisma["Prisma e RLS"]
-```
+![C4 nível 3: componentes da aplicação](imagens/c4-nivel-3.png)
 
 ## Decisões principais
 
