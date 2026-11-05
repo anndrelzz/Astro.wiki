@@ -2,28 +2,7 @@
 
 Os 16 casos de uso do RFC estão implementados. Esta página descreve os fluxos completos de negócio, como funcionam hoje em produção.
 
-```mermaid
-flowchart LR
-  C((Cliente))
-  A((Admin))
-  C --> UC1[Cadastrar conta]
-  C --> UC2[Cadastrar veículo]
-  C --> UC3[Agendar]
-  C --> UC4[Pagar: PIX ou no local]
-  C --> UC5[Ver histórico]
-  C --> UC6[Cancelar]
-  C --> UC15[Vincular Telegram]
-  A --> UC6
-  A --> UC8[Catálogo e preços]
-  A --> UC9[Grade de horários]
-  A --> UC10[Painel e agenda]
-  A --> UC11[Financeiro]
-  A --> UC12[Identidade visual]
-  A --> UC13[Chave PIX e prazo de cancelamento]
-  A --> UC16[Confirmar PIX]
-  A --> UCC[Agendar pelo coringa]
-  A --> UCL[Clientes]
-```
+![Diagrama de casos de uso do Astro](imagens/casos-de-uso.png)
 
 ## Fluxo 1: o cliente agenda e paga (UC01 a UC04, UC07)
 
