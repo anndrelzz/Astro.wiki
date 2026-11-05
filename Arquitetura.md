@@ -54,7 +54,7 @@ O código fica separado em três partes, e a regra de dependência é: o `front`
 
 ```mermaid
 flowchart LR
-  paginas["app/slug<br/>paginas"] --> front["front<br/>componentes"]
+  paginas["app/slug<br/>páginas"] --> front["front<br/>componentes"]
   paginas --> back
   rotas["app/api<br/>rotas"] --> back["back<br/>servidor"]
   rotas --> comp["compartilhado<br/>regras puras"]
