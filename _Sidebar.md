@@ -6,6 +6,7 @@
 - [[Rodar localmente|Rodar-localmente]]
 - [[Deploy e infraestrutura|Deploy-e-infraestrutura]]
 - [[Qualidade]]
+- [[Observabilidade]]
 - [[Alterações do RFC|Alteracoes-do-RFC]]
 
 ---

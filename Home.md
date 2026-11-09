@@ -30,4 +30,5 @@ O agendamento nas estéticas automotivas ainda acontece pelo WhatsApp, por telef
 4. [[Rodar localmente|Rodar-localmente]]: do clone ao `npm run dev`
 5. [[Deploy e infraestrutura|Deploy-e-infraestrutura]]: Azure, CD, migrations e domínio
 6. [[Qualidade]]: testes, TDD, cobertura, análise estática e revisão por pares
-7. [[Alterações do RFC|Alteracoes-do-RFC]]: o que mudou em relação ao RFC aprovado, e por quê
+7. [[Observabilidade]]: rastros, logs de erro e alerta no Grafana Cloud
+8. [[Alterações do RFC|Alteracoes-do-RFC]]: o que mudou em relação ao RFC aprovado, e por quê
