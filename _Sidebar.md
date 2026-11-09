@@ -7,6 +7,7 @@
 - [[Deploy e infraestrutura|Deploy-e-infraestrutura]]
 - [[Qualidade]]
 - [[Observabilidade]]
+- [[Desempenho e segurança|Desempenho-e-seguranca]]
 - [[Alterações do RFC|Alteracoes-do-RFC]]
 
 ---

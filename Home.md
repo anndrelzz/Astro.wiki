@@ -31,4 +31,5 @@ O agendamento nas estéticas automotivas ainda acontece pelo WhatsApp, por telef
 5. [[Deploy e infraestrutura|Deploy-e-infraestrutura]]: Azure, CD, migrations e domínio
 6. [[Qualidade]]: testes, TDD, cobertura, análise estática e revisão por pares
 7. [[Observabilidade]]: rastros, logs de erro e alerta no Grafana Cloud
-8. [[Alterações do RFC|Alteracoes-do-RFC]]: o que mudou em relação ao RFC aprovado, e por quê
+8. [[Desempenho e segurança|Desempenho-e-seguranca]]: teste de carga, Lighthouse e auditoria OWASP
+9. [[Alterações do RFC|Alteracoes-do-RFC]]: o que mudou em relação ao RFC aprovado, e por quê

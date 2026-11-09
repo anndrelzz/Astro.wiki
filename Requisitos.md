@@ -1,6 +1,6 @@
 # Requisitos
 
-Os requisitos do RFC, com o status em produção (https://useastro.app.br) em 05/11/2026 e onde cada um está no código. As mudanças aprovadas depois do RFC estão em [[Alterações do RFC|Alteracoes-do-RFC]].
+Os requisitos do RFC, com o status em produção (https://useastro.app.br) em 05/11/2026 (RNF01, RNF02 e RNF05 medidos em 09/11) e onde cada um está no código. As mudanças aprovadas depois do RFC estão em [[Alterações do RFC|Alteracoes-do-RFC]].
 
 ## Requisitos funcionais
 
@@ -33,11 +33,11 @@ Todos os 20 estão funcionando em produção.
 
 | ID | Requisito | Status |
 |---|---|---|
-| RNF01 | Páginas em menos de 2 s no 4G | Não medido formalmente |
-| RNF02 | Consulta de horários livres em menos de 300 ms | Não medido formalmente |
+| RNF01 | Páginas em menos de 2 s no 4G | Parcial (09/11, Lighthouse): primeiro conteúdo em 1,0 a 1,3 s em todas as páginas; conteúdo principal entre 2,6 e 3,9 s na simulação de 4G lento com celular lento, e entre 0,8 e 1,4 s medido sem simulação (exceto a página inicial). Ver [[Desempenho e segurança\|Desempenho-e-seguranca]] |
+| RNF02 | Consulta de horários livres em menos de 300 ms | No limite (09/11, k6 na produção): p95 de 320 ms com 10 clientes simultâneos, medido no cliente e com a rede incluída (mediana de 82 ms); 614 ms com 25 |
 | RNF03 | PIX confirmado manualmente pelo Admin | Atendido |
 | RNF04 | Uptime de 99,5% | App Service B1 na Azure. Fora do horário de uso, o banco é pausado para economizar crédito, e o site fica indisponível nesse período. |
-| RNF05 | 100 estéticas ativas sem degradação | Não testado (teste de carga pendente) |
+| RNF05 | 100 estéticas ativas sem degradação | Atendido em ritmo real (09/11, k6 na produção com 100 estéticas): sem erro até 25 clientes simultâneos (cerca de 9 pedidos/s); 0,15% de falhas com 50 e 13% com 100, quando a CPU do App Service B1 chega a 100% |
 | RNF06 | Isolamento por Row-Level Security | Atendido: `FORCE ROW LEVEL SECURITY` em todas as tabelas da estética, conexão com um role sem `BYPASSRLS`, e testes de isolamento no CI |
 | RNF07 | JWT com expiração | Atendido: sessão JWT do NextAuth, com o padrão de 30 dias |
 | RNF08 | LGPD | Parcial: senhas com hash, dados isolados por estética, confirmação do e-mail antes de enviar dados por e-mail, e aceite dos termos no cadastro |
