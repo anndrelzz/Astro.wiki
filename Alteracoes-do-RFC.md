@@ -13,8 +13,22 @@ O que mudou em relação ao RFC aprovado, quem pediu e por quê.
 | 11/2026 | **Confirmação do e-mail** (RN13 revisada: e-mail só para endereço confirmado, Telegram como antes) | Segurança e LGPD | Um e-mail digitado errado mandaria os dados do agendamento para um estranho. |
 | 11/2026 | **Sem testes E2E (Cypress)** | Orientador | A cobertura com Vitest (75% e 25%) é a exigência. Os fluxos são demonstrados ao vivo. |
 | 11/2026 | **Ambientes:** local e produção, sem staging | Orientador | Para o tamanho do projeto, os dois bastam. |
+| 11/2026 | **Autocadastro de estética** em `useastro.app.br/start`: a estética cria a conta sozinha, com o endereço sugerido a partir do nome e editável no cadastro | Orientador | O RFC previa o provisionamento manual pelo desenvolvedor, o que não escala para um SaaS. O item sai do fora do escopo. |
 
 ## Previstas, ainda não feitas
 
-- **Autocadastro de estética** (decisão do orientador): a estética se cadastra sozinha, com o slug sugerido a partir do nome e uma lista de slugs proibidos. Isso tira o item "provisionamento manual" do fora do escopo.
 - **Login com Google:** opcional, se sobrar tempo.
+
+## Como o autocadastro funciona
+
+- **Campos:** nome da estética, endereço do site, nome do responsável, WhatsApp (para a cobrança do plano por PIX, fora do sistema), e-mail e senha do Admin, e o aceite dos termos.
+- **Endereço:** sugerido a partir do nome, sem hífen (`esteticadojoao`), e editável. É normalizado sozinho (minúsculas, sem acento nem espaço) e conferido enquanto o dono digita. Endereços do sistema (`api`, `admin`, `start`, `login`…) são proibidos. Depois do cadastro, não muda mais.
+- **O que já vem pronto:** o Admin e os tipos de veículo Hatch, Sedan, SUV e Utilitário. A grade de horários fica vazia, e o Dashboard avisa até o dono configurar.
+- **Proteção contra robô:** um campo escondido (isca) e o limite de 5 cadastros por hora por conexão. A conexão é guardada só como resumo (HMAC), nunca o IP.
+
+## Trabalhos futuros
+
+- **Excluir estética** (quem saiu da plataforma), com confirmação e apagando os dados dos clientes, como pede a LGPD. Hoje é feito direto no banco pelo desenvolvedor.
+- **Suspender estética** que parou de pagar o plano, tirando o site do ar sem apagar os dados.
+- **Aviso ao desenvolvedor** quando uma estética nova se cadastra.
+- **Páginas de Termos de uso e Política de privacidade.** Hoje o aceite existe no cadastro, mas o texto dos termos ainda não.

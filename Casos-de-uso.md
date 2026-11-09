@@ -36,6 +36,16 @@ Pedido do orientador: o cliente chama no WhatsApp ou no Instagram, e o Admin age
 3. Nenhuma notificação sai, porque o coringa não tem e-mail real.
 4. Na aba Clientes, esses contatos aparecem agrupados por telefone. No Financeiro, entram na "Origem: Agendado pelo Admin".
 
+## Fluxo 5: a estética se cadastra
+
+Pedido do orientador: no RFC, o desenvolvedor cadastrava cada estética à mão.
+
+1. O dono abre `useastro.app.br/start`, pelo botão "Assinar o Astro" da página inicial.
+2. Preenche o nome da estética, e o endereço do site aparece sugerido. Pode trocar, e a tela avisa na hora se já é de outra estética.
+3. Preenche o nome, o WhatsApp, o e-mail e a senha, e aceita os termos.
+4. O sistema cria a estética, o Admin e os quatro tipos de veículo iniciais de uma vez, entra sozinho e abre o painel.
+5. No Dashboard, o aviso "Configure sua grade de horários" fica até ele cadastrar os horários. Sem grade, o cliente não vê horário livre.
+
 ## Outros fluxos
 
 - **Esqueci minha senha (RFC 6.2):** o link por e-mail vale 1 hora e funciona uma vez só, e usá-lo também confirma o e-mail.
