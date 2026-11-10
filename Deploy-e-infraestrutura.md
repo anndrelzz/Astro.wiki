@@ -52,5 +52,6 @@ flowchart LR
 
 ## Operação
 
-- **Pausar o banco** para economizar: portal → `useastro-db` → Parar. Com o banco parado, o site não carrega dados. Antes de mergear um PR com migration, o banco precisa estar ligado.
+- **O banco fica ligado 24 horas.** O B1ms é gratuito no Azure for Students (750 horas por mês, mais que as 744 de um mês de 31 dias, e 32 GB de disco). Pausar o banco não economiza crédito: o App Service B1 é cobrado por hora enquanto o plano existir, com o banco ligado ou não. Com o banco parado, o site não carrega dados e os lembretes não saem.
+- **Créditos:** portal → Gerenciamento de custo + cobrança → perfil de cobrança. O orçamento `astro-orcamento` avisa por e-mail em 30%, 60% e 90% dos US$ 100.
 - **Ver os logs:** `az webapp log tail --resource-group astro-rg --name useastro`.
