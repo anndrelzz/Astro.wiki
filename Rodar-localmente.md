@@ -1,12 +1,50 @@
 # Rodar localmente
 
-## Pré-requisitos
+Há dois caminhos. O **Docker** é o mais rápido para quem quer só rodar o projeto, sem instalar Node nem PostgreSQL. O **manual** é o melhor para quem vai programar no dia a dia, porque o site atualiza sozinho a cada mudança no código.
+
+## Com Docker
+
+Só precisa do [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/anndrelzz/Astro.git
+cd Astro
+docker compose up --build
+```
+
+Abra http://localhost:3000/estetica-teste. O Admin de exemplo é o usuário criado pelo `prisma/seed.ts`.
+
+O `docker-compose.yml` sobe três serviços, nesta ordem:
+
+| Serviço | O que faz |
+|---|---|
+| `banco` | PostgreSQL 18, a mesma versão da produção. Na primeira vez, `scripts/docker/criar-banco.sql` cria o usuário `astro`, dono do banco e **sem** superusuário nem `BYPASSRLS`, como no CI e na produção: assim o isolamento entre estéticas (RLS) vale |
+| `migrar` | Aplica as migrations e a seed, e termina (aparece como "Exited (0)") |
+| `site` | O Astro, no modo `standalone` da produção, na porta 3000. Só sobe depois que o `migrar` terminou bem |
+
+O `Dockerfile` monta a imagem em três etapas: instala as dependências, compila (`npm run build`) e copia para a imagem final só o necessário para rodar, sem o código-fonte e sem as ferramentas de build. O site roda com o usuário `node`, não como root.
+
+| Comando | O que faz |
+|---|---|
+| `docker compose up --build` | Monta as imagens e liga tudo |
+| `docker compose down` | Desliga e remove os contêineres (o banco fica guardado no volume) |
+| `docker compose down -v` | Desliga e apaga também o banco, para começar do zero |
+
+Detalhes:
+- **Segredos:** o `.dockerignore` deixa o `.env` fora da imagem. O compose usa só valores de teste; sem `RESEND_API_KEY` e `TELEGRAM_BOT_TOKEN`, os e-mails e as mensagens aparecem no log do serviço `site`.
+- **Porta do banco:** dentro do Docker é a 5432; no computador, a **5433**, para não brigar com um PostgreSQL instalado.
+- **Memória:** no Windows, o Docker Desktop roda numa máquina virtual que reserva cerca de 3 GB de RAM. Depois de usar, feche o Docker Desktop (ícone da baleia → Quit) para liberar a memória.
+- **A produção não usa Docker:** ela roda no App Service da Azure (ver [[Deploy e infraestrutura|Deploy-e-infraestrutura]]). O Docker serve para rodar o projeto em qualquer máquina e mostra que ele é portátil.
+
+## Manual (para desenvolver)
+
+### Pré-requisitos
 
 - Node.js 24
 - PostgreSQL 16 ou mais novo, com um banco vazio
 - Git
 
-## Passo a passo
+### Passo a passo
 
 1. Clonar e instalar:
    ```bash

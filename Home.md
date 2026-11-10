@@ -27,7 +27,7 @@ O agendamento nas estéticas automotivas ainda acontece pelo WhatsApp, por telef
 1. [[Requisitos]]: os requisitos do RFC e o status de cada um
 2. [[Casos de uso|Casos-de-uso]]: os fluxos principais, passo a passo
 3. [[Arquitetura]]: os diagramas C4 e as decisões técnicas
-4. [[Rodar localmente|Rodar-localmente]]: do clone ao `npm run dev`
+4. [[Rodar localmente|Rodar-localmente]]: com Docker (um comando) ou manual, do clone ao `npm run dev`
 5. [[Deploy e infraestrutura|Deploy-e-infraestrutura]]: Azure, CD, migrations e domínio
 6. [[Qualidade]]: testes, TDD, cobertura, análise estática e revisão por pares
 7. [[Observabilidade]]: rastros, logs de erro e alerta no Grafana Cloud
